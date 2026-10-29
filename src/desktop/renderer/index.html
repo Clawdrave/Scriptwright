@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+    <title>Scriptwright</title>
+    <link rel="icon" href="brand/icon-32.png" />
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header id="toolbar">
+      <div class="brand" title="Scriptwright">
+        <img src="brand/icon-64.png" alt="" width="22" height="22" />
+        <span>Scriptwright</span>
+      </div>
+      <div class="file">
+        <span id="file-name">Scriptwright</span>
+        <span id="file-state"></span>
+      </div>
+      <label class="type-picker">
+        <select id="type-select" title="Element type (Tab cycles, Ctrl+1–9)">
+          <option value="scene_heading">Scene Heading</option>
+          <option value="action">Action</option>
+          <option value="character">Character</option>
+          <option value="parenthetical">Parenthetical</option>
+          <option value="dialogue">Dialogue</option>
+          <option value="transition">Transition</option>
+          <option value="shot">Shot</option>
+          <option value="centered">Centered</option>
+          <option value="lyrics">Lyrics</option>
+          <option value="act_break">Act Break</option>
+          <option value="page_break">Page Break</option>
+          <option value="section">Section</option>
+          <option value="synopsis">Synopsis</option>
+          <option value="note">Note</option>
+        </select>
+      </label>
+      <div class="spacer"></div>
+      <div id="ask-status" class="ask-status" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="ask-text"></span>
+        <button id="ask-stop" title="Stop">Stop</button>
+      </div>
+      <button id="update" class="update" hidden title="Install the new build and restart"></button>
+      <button id="ask-btn" class="ask-btn" title="Ask about the selected lines, or the line the cursor is in (Ctrl+K)">Ask</button>
+      <button id="live" class="live" title="Choose your AI and sign in">AI</button>
+    </header>
+
+    <div id="body">
+      <aside id="sidebar">
+        <nav class="tabs">
+          <button data-tab="scenes" class="active">Scenes</button>
+          <button data-tab="characters">Characters</button>
+          <button data-tab="review">Review <span id="review-count" class="count"></span></button>
+          <button data-tab="notes">Notes <span id="notes-count" class="count note"></span></button>
+          <button data-tab="drafts">Drafts</button>
+          <button data-tab="history">History</button>
+        </nav>
+        <div id="tab-scenes" class="tab active"></div>
+        <div id="tab-characters" class="tab"></div>
+        <div id="tab-review" class="tab"></div>
+        <div id="tab-notes" class="tab"></div>
+        <div id="tab-drafts" class="tab"></div>
+        <div id="tab-history" class="tab"></div>
+      </aside>
+
+      <main id="desk">
+        <div id="find" hidden>
+          <input id="find-input" placeholder="Find in script" />
+          <span id="find-count"></span>
+        </div>
+        <div class="page">
+          <div id="overlay" aria-hidden="true"></div>
+          <div id="script" contenteditable="true" spellcheck="true"></div>
+          <div id="review-layer"></div>
+          <div id="review-card" hidden></div>
+          <div id="ask-box" hidden>
+            <div class="card-head" id="ask-head">Ask</div>
+            <input id="ask-input" placeholder="What should it do? e.g. tighten this" autocomplete="off" />
+            <div class="ask-presets">
+              <button data-ask="Tighten this. Cut what isn't needed and keep the voice.">Tighten</button>
+              <button data-ask="Punch up the dialogue: sharper, more specific, more subtext.">Punch up dialogue</button>
+              <button data-ask="Make the action more visual and concise.">More visual</button>
+              <button data-ask="Fix any formatting problems in these lines.">Fix formatting</button>
+            </div>
+            <div class="card-actions"><span class="hint">Enter to send · Esc to close · a draft is saved first</span><button id="ask-send" class="primary">Ask</button></div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <footer id="status">
+      <span id="st-page"></span>
+      <span id="st-scene"></span>
+      <span id="st-words"></span>
+      <span class="spacer"></span>
+      <span id="st-toast"></span>
+      <span id="st-rev"></span>
+    </footer>
+
+    <div id="ac" hidden></div>
+
+    <dialog id="title-dialog">
+      <form id="title-form" method="dialog">
+        <h2>Title Page</h2>
+        <label>Title <textarea name="Title" rows="2"></textarea></label>
+        <label>Credit <input name="Credit" placeholder="Written by" /></label>
+        <label>Author(s) <textarea name="Author" rows="2"></textarea></label>
+        <label>Source <input name="Source" placeholder="Based on the novel by…" /></label>
+        <label>Draft date <input name="Draft date" /></label>
+        <label>Contact <textarea name="Contact" rows="3"></textarea></label>
+        <label>Copyright <input name="Copyright" /></label>
+        <label>Notes <textarea name="Notes" rows="2"></textarea></label>
+        <div class="dialog-actions">
+          <button value="cancel" formnovalidate>Cancel</button>
+          <button value="save" class="primary">Save</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="draft-dialog">
+      <div class="draft-view">
+        <h2 id="draft-title"></h2>
+        <p id="draft-summary" class="draft-summary"></p>
+        <div id="draft-changes" class="draft-changes"></div>
+        <div class="dialog-actions">
+          <button id="draft-delete" class="danger">Delete draft</button>
+          <span class="spacer"></span>
+          <button id="draft-close" autofocus>Close</button>
+          <button id="draft-restore" class="primary" title="Make the script match this draft. Undo with Ctrl+Z; the current version is saved as a draft first.">Restore this draft</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="ai-dialog">
+      <div class="ai-view">
+        <h2 id="ai-title">Your AI co-writer</h2>
+        <p class="ai-intro">Pick the AI you use. It reads your script and suggests changes you accept or reject. Select some lines and press <kbd>Ctrl</kbd>+<kbd>K</kbd> to ask it anything.</p>
+        <p id="ai-reason" class="ai-reason" hidden></p>
+        <div class="ai-choices">
+          <div class="ai-choice" data-provider="chatgpt">
+            <h3>ChatGPT</h3>
+            <p class="ai-note">Sign in with your ChatGPT account. Uses Codex on this computer.</p>
+            <p class="ai-state"></p>
+            <p class="ai-get" hidden>Install Codex from <a href="https://developers.openai.com/codex" target="_blank">developers.openai.com/codex</a>, then come back here. Already have it? <button class="ai-locate">Locate Codex…</button></p>
+            <div class="ai-buttons"><button class="ai-use primary">Use ChatGPT</button><button class="ai-signin">Sign in</button></div>
+          </div>
+          <div class="ai-choice" data-provider="claude">
+            <h3>Claude</h3>
+            <p class="ai-note">Sign in with your Claude account. Uses Claude Code on this computer.</p>
+            <p class="ai-state"></p>
+            <p class="ai-get" hidden>Install Claude Code from <a href="https://claude.ai/code" target="_blank">claude.ai/code</a>, then come back here. Already have it? <button class="ai-locate">Locate Claude Code…</button></p>
+            <div class="ai-buttons"><button class="ai-use primary">Use Claude</button><button class="ai-signin">Sign in</button></div>
+          </div>
+        </div>
+        <p id="ai-signing" class="ai-signing" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          Finish signing in to <span id="ai-signing-name"></span> in your browser.
+          <a href="#" id="ai-url" hidden>Open the sign-in page</a>
+          <button id="ai-cancel">Cancel</button>
+        </p>
+        <div class="dialog-actions">
+          <button id="ai-connect" class="quiet">Connect another AI app…</button>
+          <span class="spacer"></span>
+          <button id="ai-close" class="primary" autofocus>Done</button>
+        </div>
+      </div>
+    </dialog>
+    <script type="module" src="renderer.js"></script>
+  </body>
+</html>

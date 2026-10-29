@@ -1,0 +1,105 @@
+{
+  "name": "scriptwright",
+  "version": "0.1.7",
+  "description": "Screenwriting, with a co-writer. Industry-standard screenplay editor with a live MCP server for Claude.",
+  "license": "GPL-2.0-or-later",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "scriptwright": "dist/cli.js",
+    "scriptwright-mcp": "dist/mcp/server.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.renderer.json && node scripts/copy-assets.mjs && node scripts/agent-docs.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.renderer.json --noEmit",
+    "mcp": "node dist/mcp/server.js",
+    "cli": "node dist/cli.js",
+    "app": "npm run build && electron dist/desktop/main.js",
+    "brand": "node scripts/build-brand.mjs",
+    "e2e": "npm run build && node test/e2e/app.e2e.mjs",
+    "dist": "npm version patch --no-git-tag-version && npm run build && node scripts/release-info.mjs before && electron-builder --win && node scripts/release-info.mjs after",
+    "e2e:keys": "npm run build && node test/e2e/keys.e2e.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fontsource/courier-prime": "^5.3.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "fast-xml-parser": "^5.11.2",
+    "fontkit": "^2.0.4",
+    "jszip": "^3.10.2",
+    "pdfjs-dist": "^6.4.299",
+    "pdfkit": "^0.20.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@openai/codex": "^0.165.0",
+    "@types/node": "^26.6.6",
+    "@types/pdfkit": "^0.17.7",
+    "electron": "^45.1.0",
+    "electron-builder": "^26.18.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.5"
+  },
+  "productName": "Scriptwright",
+  "author": "Scriptwright",
+  "build": {
+    "appId": "app.scriptwright.editor",
+    "productName": "Scriptwright",
+    "copyright": "GPL-2.0-or-later",
+    "extraMetadata": {
+      "main": "dist/desktop/main.js"
+    },
+    "directories": {
+      "output": "release",
+      "buildResources": "assets/brand"
+    },
+    "files": [
+      "package.json",
+      "dist/**/*",
+      "!dist/**/*.map",
+      "!dist/**/*.d.ts",
+      "data/**/*",
+      "assets/brand/icon.ico",
+      "assets/brand/png/icon-512.png"
+    ],
+    "npmRebuild": false,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/brand/icon.ico",
+      "executableName": "Scriptwright",
+      "fileAssociations": [
+        {
+          "ext": "fountain",
+          "name": "Fountain Screenplay",
+          "description": "Fountain screenplay",
+          "icon": "icon",
+          "role": "Editor"
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Scriptwright",
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico",
+      "installerSidebar": "installer-sidebar.bmp",
+      "uninstallerSidebar": "installer-sidebar.bmp",
+      "artifactName": "Scriptwright-Setup-${version}.${ext}",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
