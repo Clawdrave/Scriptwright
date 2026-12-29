@@ -44,7 +44,7 @@ const VERSION = JSON.parse(readFileSync(join(here, "..", "..", "package.json"), 
 app.setName("Scriptwright");
 if (process.platform === "win32") app.setAppUserModelId("app.scriptwright.editor");
 const configPath = () => join(app.getPath("userData"), "settings.json");
-/** Where `npm run dist` puts new builds (recorded at build time), for updates. */
+/** Where `npm run dist:local` puts new builds (recorded at build time), for updates. */
 const BUILD_INFO = (() => {
   try {
     return JSON.parse(readFileSync(join(here, "..", "build-info.json"), "utf8")) as { updateDir?: string };
@@ -582,7 +582,7 @@ let update: Update | null = null;
 async function checkForUpdate(manual = false) {
   const dir = process.env.SCRIPTWRIGHT_UPDATE_DIR ?? (app.isPackaged ? BUILD_INFO.updateDir : undefined);
   if (!dir) {
-    if (manual) dialogs.message({ type: "info", message: "Updates come from new builds", detail: "Run npm run dist in the Scriptwright folder; installed copies pick up the new build automatically." });
+    if (manual) dialogs.message({ type: "info", message: "This version doesn't update itself", detail: "Download new versions from the page where you got Scriptwright." });
     return;
   }
   update = await findUpdate(dir, VERSION).catch(() => null);
