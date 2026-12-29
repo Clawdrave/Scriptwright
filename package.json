@@ -1,7 +1,7 @@
 {
   "name": "scriptwright",
   "version": "0.1.7",
-  "description": "Screenwriting, with a co-writer. Industry-standard screenplay editor with a live MCP server for Claude.",
+  "description": "Free, open source screenwriting app with industry-standard pages, plain-text Fountain scripts and optional AI.",
   "license": "GPL-2.0-or-later",
   "type": "module",
   "main": "dist/index.js",
