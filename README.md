@@ -46,8 +46,8 @@ in `release/latest.json`. The installed app watches that folder: when a newer
 build appears, an **Update to x.y.z** button shows in the toolbar, and
 clicking it installs silently and restarts. The installer only runs if its
 SHA-512 matches the one the build recorded. Help › Check for Updates checks at
-once. Don't share a `dist:local` installer: it contains the full path of your
-`release/` folder, including your user name.
+once. `dist:local` installers are for your own machine only; use `npm run dist`
+for ones you share.
 
 ## The editor
 
