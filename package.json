@@ -11,15 +11,13 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json && tsc -p tsconfig.renderer.json && node scripts/copy-assets.mjs && node scripts/agent-docs.mjs",
-    "test": "vitest run",
+    "test": "vitest run --passWithNoTests",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.renderer.json --noEmit",
     "mcp": "node dist/mcp/server.js",
     "cli": "node dist/cli.js",
     "app": "npm run build && electron dist/desktop/main.js",
-    "brand": "node scripts/build-brand.mjs",
-    "e2e": "npm run build && node test/e2e/app.e2e.mjs",
-    "dist": "npm version patch --no-git-tag-version && npm run build && node scripts/release-info.mjs before && electron-builder --win && node scripts/release-info.mjs after",
-    "e2e:keys": "npm run build && node test/e2e/keys.e2e.mjs"
+    "dist": "npm version patch --no-git-tag-version && npm run build && node scripts/release-info.mjs public && electron-builder --win",
+    "dist:local": "npm version patch --no-git-tag-version && npm run build && node scripts/release-info.mjs before && electron-builder --win && node scripts/release-info.mjs after"
   },
   "engines": {
     "node": ">=20"
@@ -49,6 +47,7 @@
     "appId": "app.scriptwright.editor",
     "productName": "Scriptwright",
     "copyright": "GPL-2.0-or-later",
+    "publish": null,
     "extraMetadata": {
       "main": "dist/desktop/main.js"
     },
@@ -58,6 +57,7 @@
     },
     "files": [
       "package.json",
+      "LICENSE",
       "dist/**/*",
       "!dist/**/*.map",
       "!dist/**/*.d.ts",

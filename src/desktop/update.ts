@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-// Updates from local builds. `npm run dist` bumps the version, builds the
+// Updates from local builds. `npm run dist:local` bumps the version, builds the
 // installer into release/ and writes release/latest.json; the installed app
 // watches that folder and offers to install a newer build. No server, and the
 // installer is only run when its SHA-512 matches what the build recorded.

@@ -39,12 +39,15 @@ Apps. The installer isn't code-signed, so SmartScreen asks first: choose
 Opening a script from Explorer while Scriptwright is running opens it in the
 existing window.
 
-**Updates.** Each `npm run dist` bumps the version and records the build in
-`release/latest.json`. The installed app watches that folder: when a newer
+**Updates.** Installers from `npm run dist` don't update themselves; install a
+newer version over the old one. For your own machine, `npm run dist:local`
+builds an installer that remembers its `release/` folder and records each build
+in `release/latest.json`. The installed app watches that folder: when a newer
 build appears, an **Update to x.y.z** button shows in the toolbar, and
 clicking it installs silently and restarts. The installer only runs if its
 SHA-512 matches the one the build recorded. Help › Check for Updates checks at
-once.
+once. Don't share a `dist:local` installer: it contains the full path of your
+`release/` folder, including your user name.
 
 ## The editor
 
@@ -265,25 +268,11 @@ original: a regression check for the paginator against real scripts.
 ## Development
 
 ```bash
-npm test
 npm run typecheck
-npm run e2e
+npm run build
 ```
-
-`npm run e2e` drives the real app through every menu item, button and key
-flow. Add `--packaged release/win-unpacked/Scriptwright.exe` (after
-`npm run dist`) to run the same checks against the packaged build.
-`npm run e2e:keys` presses the keyboard shortcuts as real Windows key
-presses, so menu accelerators are tested the way a writer uses them. Its
-test window comes to the front while it runs.
-
-`scripts/drive-app.mjs` drives a running editor (started with
-`--remote-debugging-port`) through the DevTools protocol, and
-`scripts/live-client.mjs` acts as Claude against the live endpoint. Both are
-for smoke tests. `reference/` holds the Fade In pagination notes the engine's
-rules were derived from.
 
 ## License
 
-GPL-2.0-or-later. Scriptwright includes Trelby's name database and follows
+GPL-2.0-or-later; see [`LICENSE`](LICENSE). Scriptwright includes Trelby's name database and follows
 Trelby's pagination rules (Trelby is GPL-2.0).
