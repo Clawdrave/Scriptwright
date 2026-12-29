@@ -1,6 +1,12 @@
-# Connecting AI apps
+# Using AI (optional)
 
 [← Back to the README](../README.md)
+
+Scriptwright works fully without AI. If you want to use it, bring your own
+ChatGPT or Claude account, or connect another AI app. Every edit an AI makes
+in the editor is a suggestion for you to accept or reject.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/how-it-works-dark.png"><img src="images/how-it-works-light.png" alt="ChatGPT, Claude and other MCP apps connect to Scriptwright, where you accept or reject their edits. Scripts are saved as Fountain, and can be imported from and exported to Final Draft, Fade In and PDF."></picture>
 
 ## With the editor open
 

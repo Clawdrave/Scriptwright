@@ -16,13 +16,13 @@
   to the right one, and Enter at the end of the right column carries on below.
 - **Formatting.** Ctrl+B, Ctrl+I and Ctrl+U bold, italicize or underline the
   selection (or what you type next). It shows as real formatting and is saved
-  as Fountain `**bold**`, `*italic*` and `_underline_`, so Claude reads and
-  writes it too. Copy and paste within the script keeps it.
+  as Fountain `**bold**`, `*italic*` and `_underline_`, so it stays
+  readable in any Fountain app. Copy and paste within the script keeps it.
 - **Autocomplete** for character names, `INT./EXT.` prefixes, locations, times of
   day and transitions. Typing `INT.` in action turns it into a scene heading.
 - **Navigator.** Scenes with page and eighths (drag one to move it),
   characters, notes, and an edit history that shows who made each change
-  (you or Claude).
+  (you, or an AI app if you use one).
 - **Notes.** Type `[[a note]]` inside any line, or add a note line (Script ›
   Insert Note, Ctrl+Shift+M). Notes never print. The Notes tab lists them all,
   jumps to each and resolves them.
@@ -30,6 +30,49 @@
   with `*` in that revision's colour. Exported PDFs print each revised page on
   its revision's colour with a "Blue Rev. 10/29/26" header (turn the tint off
   under Revision Mode). Clear Revision Marks starts clean for the next draft.
+- **Drafts.** File › Save Draft (Ctrl+Shift+D) keeps a named copy of the
+  script ("Draft 2", "Before the rewrite"). The Drafts tab lists them.
+  Click one to see what changed since, scene by scene and word by word, and
+  Restore it as one undoable step. Scriptwright also saves a draft by itself
+  before restoring one, and before AI edits if you use AI: each Ask request, and
+  each new round of edits from a connected app (the first in ten minutes). It
+  keeps the last 20 automatic ones. Drafts are plain
+  `.fountain` files in a "‹Script› Drafts" folder next to the script, so any
+  Fountain app can open them.
+- **Files.** `.fountain` saves automatically. Opening a `.fadein`, `.fdx` or `.pdf`
+  imports it, and Save offers Fountain (lossless) or an explicit overwrite.
+  Export to PDF, Final Draft, Fade In or Fountain. Revision mode, scene
+  numbers, auto `(CONT'D)` and A4 paper are under the Script menu, and they
+  are saved with the script. Fountain has no syntax for them, so they go in a
+  comment at the end of the file that other Fountain apps ignore. `.fadein`
+  files are written in Fade In 5's format (checked by opening them in Fade In:
+  dual dialogue, page breaks, formatting and the title page come through).
+- Edits made to the file by another app (or the stdio MCP server) are picked up
+  automatically.
+
+## Under the hood
+
+- **Fountain-native.** Scripts are plain text. Every element also has an id that
+  survives reloads, which keeps edits from other apps precise.
+- **Industry pagination.** Courier 12, 55 lines per page, standard margins.
+  The page-break rules come from Fade In's paginator (in its order: orphan →
+  sentence break → widow → keep-with-next) and Trelby's: 2-line minimums,
+  a line reserved for `(MORE)`, `NAME (CONT'D)` on the next page, and no scene
+  heading or cue left at the bottom of a page. Dual dialogue, forced page breaks,
+  auto `(CONT'D)` and optional `CONTINUED` work too.
+- **Formats.** Fountain, Fade In (`.fadein`), Final Draft (`.fdx`), and PDF
+  (export, plus import that reconstructs elements from indentation).
+- **One command layer.** Every edit, human or AI, is an undoable transaction
+  with attribution. Revision mode marks changes with `*`.
+
+## With AI (optional)
+
+None of this is needed to write. [Using AI](ai.md) covers setup.
+
+- **Reports.** Connected AI apps can list scenes with page lengths in eighths,
+  characters and locations, and run formatting checks.
+- **Names.** They can also suggest from 200k character names from Trelby,
+  filtered by gender and origin.
 - **Claude, live.** The app serves the open script over MCP at
   `http://127.0.0.1:7331/mcp`. Claude's edits appear immediately as
   suggestions to review:
@@ -68,44 +111,3 @@
   it for reference: examples of montages, intercuts, phone calls,
   voice-over, pre-laps and more, a search across every script, and any scene.
   It's told not to copy library text into your script.
-- **Drafts.** File › Save Draft (Ctrl+Shift+D) keeps a named copy of the
-  script ("Draft 2", "Before the rewrite"). The Drafts tab lists them.
-  Click one to see what changed since, scene by scene and word by word, and
-  Restore it as one undoable step. Scriptwright saves a draft by itself before
-  each Ask Claude request, when Claude starts a new round of edits over MCP
-  (the first in ten minutes), and before restoring (it keeps the last 20 automatic ones). Drafts are plain
-  `.fountain` files in a "‹Script› Drafts" folder next to the script, so any
-  Fountain app can open them.
-
-  ```bash
-  claude mcp add --transport http scriptwright-live http://127.0.0.1:7331/mcp
-  ```
-
-- **Files.** `.fountain` saves automatically. Opening a `.fadein`, `.fdx` or `.pdf`
-  imports it, and Save offers Fountain (lossless) or an explicit overwrite.
-  Export to PDF, Final Draft, Fade In or Fountain. Revision mode, scene
-  numbers, auto `(CONT'D)` and A4 paper are under the Script menu, and they
-  are saved with the script. Fountain has no syntax for them, so they go in a
-  comment at the end of the file that other Fountain apps ignore. `.fadein`
-  files are written in Fade In 5's format (checked by opening them in Fade In:
-  dual dialogue, page breaks, formatting and the title page come through).
-- Edits made to the file by another app (or the stdio MCP server) are picked up
-  automatically.
-
-## Under the hood
-
-- **Fountain-native.** Scripts are plain text that LLMs read and write fluently.
-  Element ids keep AI edits precise, and they survive reloads.
-- **Industry pagination.** Courier 12, 55 lines per page, standard margins.
-  The page-break rules come from Fade In's paginator (in its order: orphan →
-  sentence break → widow → keep-with-next) and Trelby's: 2-line minimums,
-  a line reserved for `(MORE)`, `NAME (CONT'D)` on the next page, and no scene
-  heading or cue left at the bottom of a page. Dual dialogue, forced page breaks,
-  auto `(CONT'D)` and optional `CONTINUED` work too.
-- **Formats.** Fountain, Fade In (`.fadein`), Final Draft (`.fdx`), and PDF
-  (export, plus import that reconstructs elements from indentation).
-- **One command layer.** Every edit, human or AI, is an undoable transaction
-  with attribution. Revision mode marks changes with `*`.
-- **Reports.** Scene list with page lengths in eighths, characters, locations,
-  and formatting checks.
-- **Names.** 200k character names from Trelby, filtered by gender and origin.
